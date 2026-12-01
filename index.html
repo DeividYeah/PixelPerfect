@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/icono.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>AforoYa · Entrena sin esperas</title>
+  </head>
+
+  <body class="bg-pavo-50 font-texto text-slate-800 dark:bg-noche dark:text-pavo-50">
+    <!-- CABECERA: logo a la izquierda, menú a la derecha (flex) -->
+    <header class="bg-pavo-700 text-white dark:bg-pavo-900">
+      <nav class="mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-4 py-4">
+        <a href="#" class="mr-auto flex items-center gap-2 font-titulo text-xl font-bold">
+          <img src="/icono.svg" alt="" class="size-8" />
+          AforoYa
+        </a>
+
+        <!-- En móvil está oculto y baja a su propia fila (order-last); desde md se ve en línea -->
+        <ul id="menu" class="order-last hidden w-full flex-col gap-3 md:order-none md:flex md:w-auto md:flex-row md:gap-6">
+          <li><a href="#como-funciona" class="hover:text-pavo-100">Cómo funciona</a></li>
+          <li><a href="#aforo" class="hover:text-pavo-100">Aforo</a></li>
+          <li><a href="#planes" class="hover:text-pavo-100">Planes</a></li>
+        </ul>
+        <div class="flex items-center gap-2">
+          <button id="boton-tema" class="rounded-full px-3 py-1 text-sm ring-1 ring-pavo-300 hover:bg-pavo-600">
+            Tema
+          </button>
+          <!-- Solo se ve en móvil -->
+          <button id="boton-menu" class="rounded-full px-3 py-1 text-sm ring-1 ring-pavo-300 md:hidden">
+            Menú
+          </button>
+        </div>
+
+      </nav>
+    </header>
+
+    <main>
+      <!-- HÉROE: una columna en móvil, dos desde md (grid) -->
+      <section class="bg-pavo-700 text-white dark:bg-pavo-900">
+        <div class="mx-auto grid max-w-6xl gap-10 px-4 pb-16 pt-8 md:grid-cols-2 md:items-center md:py-20">
+          <div class="animate-entrada">
+            <p class="font-semibold uppercase tracking-wide text-pavo-300">Gimnasios de Madrid</p>
+            <h1 class="mt-2 font-titulo text-4xl font-bold leading-tight lg:text-6xl">
+              Entrena sin esperas
+            </h1>
+            <p class="mt-4 text-lg text-pavo-100">
+              AforoYa te dice cuánta gente hay en tu gimnasio antes de salir de casa. El dato
+              sale de los tornos de entrada, así que siempre es real.
+            </p>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href="#planes" class="rounded-full bg-white px-6 py-3 text-center font-semibold text-pavo-700 hover:bg-pavo-100">
+                Empieza gratis
+              </a>
+              <a href="#como-funciona" class="rounded-full px-6 py-3 text-center font-semibold ring-1 ring-pavo-300 hover:bg-pavo-600">
+                Cómo funciona
+              </a>
+            </div>
+          </div>
+
+          <!-- Tarjeta de ejemplo de la app -->
+          <div class="animate-entrada rounded-tarjeta bg-white p-6 text-slate-800 shadow-xl dark:bg-noche dark:text-pavo-50">
+            <p class="text-sm text-slate-500 dark:text-pavo-100">Ahora mismo en</p>
+            <p class="font-titulo text-2xl font-bold">Forma Lavapiés</p>
+            <p class="mt-6 font-titulo text-6xl font-bold text-libre">32 %</p>
+            <p class="mt-1">Poca gente. Buen momento para ir.</p>
+            <div class="mt-6 h-3 rounded-full bg-pavo-50 dark:bg-pavo-900">
+              <div class="h-3 w-1/3 rounded-full bg-libre"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CÓMO FUNCIONA: 1 columna en móvil, 3 desde md (grid) -->
+      <section id="como-funciona" class="mx-auto max-w-6xl px-4 py-16">
+        <h2 class="font-titulo text-3xl font-bold">Cómo funciona</h2>
+        <ol class="mt-8 grid gap-6 md:grid-cols-3">
+          <li class="rounded-tarjeta bg-white p-6 shadow-sm dark:bg-pavo-900">
+            <span class="font-titulo text-3xl font-bold text-pavo-500 dark:text-pavo-300">1</span>
+            <h3 class="mt-2 font-titulo text-xl font-semibold">Pasas por el torno</h3>
+            <p class="mt-2">Cada entrada y salida se cuenta sola, sin que nadie apunte nada.</p>
+          </li>
+          <li class="rounded-tarjeta bg-white p-6 shadow-sm dark:bg-pavo-900">
+            <span class="font-titulo text-3xl font-bold text-pavo-500 dark:text-pavo-300">2</span>
+            <h3 class="mt-2 font-titulo text-xl font-semibold">Calculamos el aforo</h3>
+            <p class="mt-2">Lo comparamos con la capacidad del gimnasio y le damos un color.</p>
+          </li>
+          <li class="rounded-tarjeta bg-white p-6 shadow-sm dark:bg-pavo-900">
+            <span class="font-titulo text-3xl font-bold text-pavo-500 dark:text-pavo-300">3</span>
+            <h3 class="mt-2 font-titulo text-xl font-semibold">Lo ves en el móvil</h3>
+            <p class="mt-2">Abres AforoYa y decides si vas ahora o un poco más tarde.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- AFORO: las tarjetas las pinta main.js; 1 columna en móvil, 3 desde md -->
+      <section id="aforo" class="bg-pavo-100 dark:bg-pavo-700/30">
+        <div class="mx-auto max-w-6xl px-4 py-16">
+          <h2 class="font-titulo text-3xl font-bold">Aforo ahora mismo</h2>
+          <p class="mt-2">Verde: poca gente. Amarillo: normal. Rojo: lleno.</p>
+          <ul id="lista-gimnasios" class="mt-8 grid gap-6 md:grid-cols-3"></ul>
+        </div>
+      </section>
+
+      <!-- PLANES: 1 columna en móvil, 3 desde md -->
+      <section id="planes" class="mx-auto max-w-6xl px-4 py-16">
+        <h2 class="font-titulo text-3xl font-bold">Planes</h2>
+        <div class="mt-8 grid gap-6 md:grid-cols-3">
+          <article class="flex flex-col rounded-tarjeta bg-white p-6 shadow-sm dark:bg-pavo-900">
+            <h3 class="font-titulo text-xl font-semibold">Usuario</h3>
+            <p class="mt-2 font-titulo text-4xl font-bold">Gratis</p>
+            <p class="mt-4 grow">Aforo en directo de todos los gimnasios.</p>
+            <a href="#" class="mt-6 rounded-full bg-pavo-600 px-6 py-3 text-center font-semibold text-white hover:bg-pavo-700">Descargar</a>
+          </article>
+          <!-- Plan destacado -->
+          <article class="flex flex-col rounded-tarjeta bg-pavo-700 p-6 text-white shadow-xl ring-4 ring-pavo-300">
+            <h3 class="font-titulo text-xl font-semibold">Usuario Plus</h3>
+            <p class="mt-2 font-titulo text-4xl font-bold">2,99 €<span class="text-base font-normal">/mes</span></p>
+            <p class="mt-4 grow">Previsión por horas y aviso cuando tu gimnasio se vacíe.</p>
+            <a href="#" class="mt-6 rounded-full bg-white px-6 py-3 text-center font-semibold text-pavo-700 hover:bg-pavo-100">Probar 1 mes</a>
+          </article>
+          <article class="flex flex-col rounded-tarjeta bg-white p-6 shadow-sm dark:bg-pavo-900">
+            <h3 class="font-titulo text-xl font-semibold">Gimnasio</h3>
+            <p class="mt-2 font-titulo text-4xl font-bold">49 €<span class="text-base font-normal">/mes</span></p>
+            <p class="mt-4 grow">Conexión con tus tornos y panel con tus horas punta.</p>
+            <a href="#" class="mt-6 rounded-full bg-pavo-600 px-6 py-3 text-center font-semibold text-white hover:bg-pavo-700">Contactar</a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-pavo-900 text-pavo-100">
+      <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm md:flex-row md:justify-between">
+        <p>AforoYa · Proyecto de Proyectos III, U-tad</p>
+        <p>Landing de la Misión 5 de Programación Web I</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
