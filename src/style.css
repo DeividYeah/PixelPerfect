@@ -1,0 +1,42 @@
+/* Tailwind v4: se configura desde el CSS, sin tailwind.config.js */
+@import "tailwindcss";
+
+/* El modo oscuro se activa con la clase .dark en <html> (botón del menú) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Mis tokens de diseño: cada --color-x crea bg-x, text-x, border-x... */
+@theme {
+  /* Azul pavo real, del más claro al más oscuro */
+  --color-pavo-50: #e6f6f8;
+  --color-pavo-100: #c2e8ee;
+  --color-pavo-300: #5fc1d1;
+  --color-pavo-500: #0b8fa6;
+  --color-pavo-600: #00728a;
+  --color-pavo-700: #005a6e;
+  --color-pavo-900: #062f3a;
+  --color-noche: #0b1a20;
+
+  /* Semáforo de aforo */
+  --color-libre: #22a06b;
+  --color-medio: #e2a400;
+  --color-lleno: #d64545;
+
+  --font-titulo: "Poppins", system-ui, sans-serif;
+  --font-texto: "Inter", system-ui, sans-serif;
+
+  --radius-tarjeta: 1.25rem;
+
+  /* Bonus: animación de entrada registrada como utilidad (animate-entrada) */
+  --animate-entrada: entrada 0.7s ease-out both;
+
+  @keyframes entrada {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
